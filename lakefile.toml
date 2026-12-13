@@ -1,0 +1,6 @@
+name = "civilLimitation"
+version = "0.1.0"
+defaultTargets = ["CivilLimitation"]
+
+[[lean_lib]]
+name = "CivilLimitation"
