@@ -47,4 +47,22 @@ theorem year_is_not_twelve_months :
         { num := 12, den := 1, span := Span.month }
       = false := by decide
 
+/-- For every pair of lengths, a different span makes equality fail. -/
+theorem eq_false_on_different_span (a b : Term) (h : a.span ≠ b.span) :
+    Term.eq a b = false := by
+  rcases a with ⟨na, da, sa⟩
+  rcases b with ⟨nb, db, sb⟩
+  have hs : (sa == sb) = false := by
+    cases sa <;> cases sb <;> first | contradiction | rfl
+  unfold Term.eq
+  rw [hs]
+  cases decide (na = nb) <;> cases decide (da = db) <;> rfl
+
+/-- Every length is equal to itself. -/
+theorem eq_refl (a : Term) : Term.eq a a = true := by
+  rcases a with ⟨n, d, s⟩
+  unfold Term.eq
+  rw [decide_eq_true (Eq.refl n), decide_eq_true (Eq.refl d)]
+  cases s <;> rfl
+
 end CivilLimitation
